@@ -1,7 +1,6 @@
 // Run from the repo root with:
 //
 //	go run ./day01 [--test]
-
 package main
 
 import (
@@ -16,11 +15,10 @@ import (
 	"strings"
 )
 
-func parseInput(path string) []int {
+func parseInput(path string) ([]int, error) {
 	file, err := os.Open(path)
-
 	if err != nil {
-		log.Fatal(err)
+		return nil, err
 	}
 	defer file.Close()
 
@@ -39,11 +37,7 @@ func parseInput(path string) []int {
 		nums = append(nums, n)
 	}
 
-	if err := scanner.Err(); err != nil {
-		log.Fatal(err)
-	}
-
-	return nums
+	return nums, scanner.Err()
 }
 
 type valCount struct {
@@ -67,17 +61,15 @@ func main() {
 	if *test {
 		inputFile = "./day01/input_test"
 	}
-	input := parseInput(inputFile)
+
+	input, err := parseInput(inputFile)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	counts := map[int]int{}
 	for _, val := range input {
-		_, ok := counts[val]
-
-		if ok {
-			counts[val] += 1
-		} else {
-			counts[val] = 1
-		}
+		counts[val]++
 	}
 
 	pairs := make([]valCount, 0, len(counts))
