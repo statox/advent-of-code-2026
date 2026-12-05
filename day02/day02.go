@@ -8,7 +8,7 @@ import (
 )
 
 type key struct {
-	from, to string
+	from, to rune
 }
 
 func getTransitions() map[key]int {
@@ -22,7 +22,7 @@ func getTransitions() map[key]int {
 				j += len(order)
 			}
 			cost := j - i
-			transitions[key{string(c1), string(c2)}] = cost
+			transitions[key{c1, c2}] = cost
 		}
 	}
 
@@ -30,12 +30,12 @@ func getTransitions() map[key]int {
 }
 
 func part1(program string, transitions map[key]int) int {
-	current := "r"
+	current := 'r'
 
 	total := 0
 	for _, next := range program {
-		cost := transitions[key{string(current), string(next)}]
-		current = string(next)
+		cost := transitions[key{current, next}]
+		current = next
 		total += cost
 	}
 
@@ -43,23 +43,23 @@ func part1(program string, transitions map[key]int) int {
 }
 
 func part2(program string, transitions map[key]int) int {
-	remaining := map[string]int{}
+	remaining := map[rune]int{}
 	for _, color := range program {
-		remaining[string(color)]++
+		remaining[color]++
 	}
 
 	type choice struct {
-		color string
+		color rune
 		score int
 	}
 
-	current := "r"
+	current := 'r'
 	total := 0
 	for len(remaining) > 0 {
 		var best choice
 
 		for color := range remaining {
-			cost := transitions[key{current, string(color)}]
+			cost := transitions[key{current, color}]
 
 			if cost <= best.score {
 				continue
