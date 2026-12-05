@@ -50,22 +50,13 @@ func patternGeneratesTarget(pattern string, target string) bool {
 	return true
 }
 
-type letterCount map[rune]int
-
-func generateLettersCount(target string) letterCount {
-	count := letterCount{}
-	letters := []rune{}
-	for _, letter := range target {
-		count[letter]++
-		if !slices.Contains(letters, letter) {
-			letters = append(letters, letter)
-		}
-	}
-	return count
-}
-
 func generateLettersSet(target string) []rune {
-	r := []rune(target)
+	noJokerTarget := strings.ReplaceAll(target, "?", "")
+	if len(noJokerTarget) == 0 {
+		return []rune{'a'}
+	}
+
+	r := []rune(noJokerTarget)
 	slices.Sort(r)
 	return slices.Compact(r) // removes consecutive duplicates, like Unix `uniq`
 }
