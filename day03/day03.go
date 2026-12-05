@@ -34,23 +34,22 @@ func parseInput(path string) ([]string, error) {
 }
 
 func part1(g []string) int {
-	H := len(g)
-	W := len(g[0])
+	width := len(g)
 
 	total := 0
-	for y, line := range g {
-		for x := range line {
+	for y := range width {
+		for x := range width {
 			if g[y][x] == '.' {
 				continue
 			}
 
-			for x2 := x + 1; x2 < W; x2++ {
+			for x2 := x + 1; x2 < width; x2++ {
 				if g[y][x2] == '.' {
 					continue
 				}
 
 				distance := x2 - x
-				if y+distance >= H {
+				if y+distance >= width {
 					continue
 				}
 
@@ -67,19 +66,21 @@ func part1(g []string) int {
 	return total
 }
 
+func isInBounds(x int, y int, width int) bool {
+	return x >= 0 && x < width && y >= 0 && y < width
+}
 func part2(g []string) int {
-	H := len(g)
-	W := len(g[0])
+	width := len(g) // Grid is a square
 
 	total := 0
-	for y, line := range g {
-		for x := range line {
+	for y := range width {
+		for x := range width {
 			if g[y][x] == '.' {
 				continue
 			}
 
-			for x2 := x + 1; x2 < W; x2++ {
-				for y2 := y; y2 < W; y2++ {
+			for x2 := x + 1; x2 < width; x2++ {
+				for y2 := y; y2 < width; y2++ {
 					if g[y2][x2] == '.' {
 						continue
 					}
@@ -92,7 +93,8 @@ func part2(g []string) int {
 
 					bottomRightX := bottomLeftX + distanceX
 					bottomRightY := bottomLeftY + distanceY
-					if bottomRightX < 0 || bottomRightX >= W || bottomRightY < 0 || bottomRightY >= H || bottomLeftX < 0 || bottomLeftX >= W || bottomLeftY < 0 || bottomLeftY >= H {
+
+					if !isInBounds(bottomRightX, bottomRightY, width) || !isInBounds(bottomLeftX, bottomLeftY, width) {
 						continue
 					}
 
