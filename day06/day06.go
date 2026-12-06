@@ -225,4 +225,10 @@ func main() {
 	part1Result, grid := part1(input)
 	fmt.Println(grid)
 	fmt.Println("Part1", part1Result)
+
+	// Example matrix transforms (see matrix.go)
+	n := len(grid)
+	fmt.Println("(0,0) after rotateCW:", rotateCW(Point{0, 0}, n)) // where a single coordinate ends up
+	fmt.Println("rotateCW:", apply(grid, rotateCW))                // the whole grid, rotated
+	fmt.Println("rotateCW then flipH:", apply(grid, compose(rotateCW, flipH)))
 }
